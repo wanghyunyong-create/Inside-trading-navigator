@@ -44,6 +44,10 @@
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
+          <button id="refreshSheetsBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition disabled:opacity-50">
+            <i id="refreshSheetsIcon" data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>시트 새로고침</span>
+          </button>
           <button id="openSheetsModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg border border-emerald-200 bg-emerald-50/80 text-emerald-800 hover:bg-emerald-100 transition">
             <span id="sheetsStatusDot" class="w-2 h-2 rounded-full bg-slate-300"></span>
             <i data-lucide="sheet" class="w-4 h-4 text-emerald-600"></i>
@@ -84,10 +88,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
       <div class="flex items-center gap-2">
         <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0"></i>
-        <span><strong>가상 예시(데모) 데이터 표시 중</strong> — 실제 DART 공시 내역이 아닙니다. <strong>매일 자동 수집 가이드</strong>의 Python 스크립트(<code>DART_API_KEY</code> 사용)로 수집한 JSON 파일을 상단 <strong>JSON/CSV 불러오기</strong>로 열어 주세요.</span>
+        <span><strong>가상 예시(데모) 데이터 표시 중</strong> — 실제 DART 공시 내역을 보려면 상단 <strong>구글 시트 연동</strong>에 Apps Script 웹 앱 URL을 저장하거나, <strong>JSON/CSV 불러오기</strong>로 파일을 열어 주세요.</span>
       </div>
       <button id="demoGoGuideBtn" type="button" class="px-2.5 py-1 rounded-md bg-amber-600 text-white font-semibold hover:bg-amber-700 transition shrink-0">
-        실제 데이터 수집 방법 →
+        연동·수집 가이드 →
       </button>
     </div>
   </div>
@@ -167,7 +171,7 @@
 
         <button id="nonCeoBigBuyToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-emerald-200 bg-emerald-50/70 text-emerald-800 hover:bg-emerald-100/80 transition">
           <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-600"></i>
-          <span>비대표이사 5천만+ 매수 (<span id="nonCeoBigBuyCount">0</span>)</span>
+          <span>비대주주 내부자 5천만+ (<span id="nonCeoBigBuyCount">0</span>)</span>
         </button>
 
         <div class="relative flex-1 min-w-[180px]">
@@ -234,7 +238,7 @@
         </div>
       </section>
 
-      <!-- Non-CEO Executive >= 50M KRW Buy Spotlight -->
+      <!-- Non-Major-Shareholder Executive >= 50M KRW Buy Spotlight -->
       <section id="nonCeoSpotlightSection" class="bg-gradient-to-br from-emerald-50 via-white to-teal-50/60 rounded-2xl border border-emerald-200 p-4 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
@@ -243,10 +247,10 @@
             </div>
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="text-sm font-bold text-slate-900">비대표이사 임원 5천만 원 이상 매수 포착</h2>
+                <h2 class="text-sm font-bold text-slate-900">비대주주 내부자 5천만 원 이상 매수 포착</h2>
                 <span id="spotlightCountBadge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white tabular-nums">0건</span>
               </div>
-              <p class="text-xs text-slate-600">대표이사·대주주·스톡옵션을 제외한 임원이 5,000만 원 이상 일반 매수한 공시를 별도로 모아 보여줍니다.</p>
+              <p class="text-xs text-slate-600">대표이사·대주주·특수관계인·스톡옵션을 제외한 임원이 5,000만 원 이상 일반 매수한 공시를 별도로 모아 보여줍니다.</p>
             </div>
           </div>
           <button id="spotlightFilterBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-emerald-300 bg-white text-emerald-800 hover:bg-emerald-50 transition">
@@ -256,7 +260,7 @@
         </div>
         <div id="nonCeoSpotlightGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         <div id="nonCeoSpotlightEmpty" class="hidden py-5 px-4 text-center rounded-xl bg-white/80 border border-emerald-100 text-xs text-slate-500">
-          현재 조건에 해당하는 비대표이사 임원 5천만 원 이상 매수 건이 없습니다.
+          현재 조건에 해당하는 비대주주 내부자 5천만 원 이상 매수 건이 없습니다.
         </div>
       </section>
 
@@ -331,10 +335,10 @@
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">추천 · PC 꺼져 있어도 실행</span>
-              <h2 class="text-base font-bold text-slate-900">구글 서버 매일 자동 실행 (Google Apps Script · 무료)</h2>
+              <h2 class="text-base font-bold text-slate-900">구글 서버 매일 자동 실행 + 양방향 웹 연동 (Google Apps Script)</h2>
             </div>
             <p class="text-xs sm:text-sm text-slate-600 mt-1.5">
-              컴퓨터를 켜둘 필요 없이 구글 클라우드 서버가 매일 정해진 시간에 OpenDART에서 내부자거래·실제 거래단가를 직접 수집해 내 구글 스프레드시트(<code>내부자거래</code> 탭)에 자동 기록합니다. (병렬 배치 · 6분 타임아웃 방지 · 자사주상여금/스톡옵션/대주주·특수관계인 제외 포함)
+              구글 서버가 매일 OpenDART에서 내부자거래·실제 거래단가를 수집해 시트에 저장하고, 이 웹페이지가 접속 시 시트 데이터를 자동으로 읽어옵니다.
             </p>
           </div>
           <button id="copyServerScriptBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition shrink-0">
@@ -345,16 +349,16 @@
 
         <ol class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
           <li class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
-            <p class="font-semibold text-slate-800">1. 코드 붙여넣기</p>
-            <p class="text-slate-600 mt-1">구글 시트 → <strong>확장 프로그램 → Apps Script</strong>에 아래 코드를 붙여넣고 저장(Ctrl+S / ⌘+S)합니다.</p>
+            <p class="font-semibold text-slate-800">1. 코드 붙여넣기 &amp; 웹 앱 배포</p>
+            <p class="text-slate-600 mt-1">구글 시트 → <strong>확장 프로그램 → Apps Script</strong>에 붙여넣고 저장 후 <strong>배포 → 웹 앱(새 버전)</strong>으로 배포합니다.</p>
           </li>
           <li class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
             <p class="font-semibold text-slate-800">2. DART_API_KEY 등록</p>
-            <p class="text-slate-600 mt-1">좌측 톱니바퀴(<strong>프로젝트 설정</strong>) → <strong>스크립트 속성 추가</strong>에서 속성명 <code>DART_API_KEY</code>, 값에 40자리 키를 저장합니다.</p>
+            <p class="text-slate-600 mt-1">좌측 톱니바퀴(<strong>프로젝트 설정</strong>) → <strong>스크립트 속성</strong>에 <code>DART_API_KEY</code>를 등록합니다.</p>
           </li>
           <li class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
-            <p class="font-semibold text-slate-800">3. 매일 자동 트리거 설정</p>
-            <p class="text-slate-600 mt-1">좌측 시계 아이콘(<strong>트리거</strong>) → <strong>트리거 추가</strong> → 함수 <code>collectDailyInsiderToSheet</code> / 시간 기반 / 일 타이머 / 오후 6시~7시 선택 후 저장합니다.</p>
+            <p class="font-semibold text-slate-800">3. 트리거 &amp; URL 연결</p>
+            <p class="text-slate-600 mt-1">트리거에 <code>collectDailyInsiderToSheet</code>를 매일 오후 6~7시로 등록하고, 웹 앱 URL을 상단 <strong>구글 시트 연동</strong>에 저장합니다.</p>
           </li>
         </ol>
 
@@ -367,7 +371,7 @@
           <div>
             <h2 class="text-base font-bold text-slate-900">내 PC 자동 수집 스크립트 생성기 (Python · Windows &amp; macOS)</h2>
             <p class="text-xs sm:text-sm text-slate-600 mt-1">
-              현재 설정한 공시유형·시장 필터를 반영한 Python 스크립트입니다. 환경변수 <code>DART_API_KEY</code>를 자동으로 읽어 JSON과 마크다운 리포트를 저장하며, 저장된 JSON을 상단 <strong>JSON/CSV 불러오기</strong>로 바로 열람할 수 있습니다.
+              환경변수 <code>DART_API_KEY</code>를 자동으로 읽어 JSON과 마크다운 리포트를 저장합니다.
             </p>
           </div>
           <div class="flex items-center gap-2">
@@ -382,7 +386,6 @@
           </div>
         </div>
 
-        <!-- OS Switcher -->
         <div class="flex items-center justify-between flex-wrap gap-2">
           <p class="text-xs font-semibold text-slate-700">실행 환경 선택 (OS별 명령어 안내)</p>
           <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
@@ -391,7 +394,6 @@
           </div>
         </div>
 
-        <!-- Windows Guide -->
         <div id="osGuideWindows" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
             <p class="font-semibold text-slate-800">1. 환경변수 확인 (Windows cmd)</p>
@@ -407,7 +409,6 @@
           </div>
         </div>
 
-        <!-- macOS Guide -->
         <div id="osGuideMac" class="hidden grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
             <p class="font-semibold text-slate-800">1. 환경변수 영구 등록 및 확인 (zsh)</p>
@@ -415,18 +416,17 @@
           </div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
             <p class="font-semibold text-slate-800">2. 폴더 이동 및 스크립트 실행 (macOS)</p>
-            <code class="block mt-1.5 p-2 rounded bg-slate-900 text-sky-300 font-mono overflow-x-auto">cd ~/Inside_Trading_Navigator &amp;&amp; python3 daily_opendart_insider.py</code>
+            <code class="block mt-1.5 p-2 rounded bg-slate-900 text-sky-300 font-mono overflow-x-auto">cd ~/Inside-trading-navigator &amp;&amp; python3 daily_opendart_insider.py</code>
           </div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <p class="font-semibold text-slate-800">3. 매일 자동 실행 (crontab -e 에 추가)</p>
-            <code class="block mt-1.5 p-2 rounded bg-slate-900 text-amber-300 font-mono overflow-x-auto">30 18 * * 1-5 /usr/bin/python3 ~/Inside_Trading_Navigator/daily_opendart_insider.py</code>
+            <p class="font-semibold text-slate-800">3. 매일 자동 실행 (터미널에 한 줄 복사 실행)</p>
+            <code class="block mt-1.5 p-2 rounded bg-slate-900 text-amber-300 font-mono overflow-x-auto">(crontab -l 2&gt;/dev/null; echo "30 18 * * 1-5 /bin/zsh -lc 'cd \"$(pwd)\" &amp;&amp; python3 daily_opendart_insider.py'") | crontab -</code>
           </div>
         </div>
 
         <pre id="pythonCodeBlock" class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono overflow-x-auto custom-scrollbar leading-relaxed"></pre>
       </div>
     </div>
-
   </main>
 
   <!-- Detail Modal -->
@@ -437,16 +437,13 @@
           <div class="flex items-center gap-1.5 flex-wrap">
             <span id="modalMarketBadge" class="px-2 py-0.5 rounded text-xs font-semibold"></span>
             <span id="modalReportTypeBadge" class="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700"></span>
-            <span id="modalNonCeoBadge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-emerald-600 text-white">★ 비대표이사 5천만+ 매수</span>
+            <span id="modalNonCeoBadge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-emerald-600 text-white">★ 비대주주 내부자 5천만+</span>
           </div>
           <h3 id="modalCorpName" class="text-lg font-bold text-slate-900 mt-1"></h3>
           <p id="modalReportName" class="text-xs text-slate-500 mt-0.5"></p>
         </div>
-        <button id="closeModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <button id="closeModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-
       <div class="p-5 space-y-4 text-sm">
         <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
           <div><p class="text-xs text-slate-500">보고자 (제출인)</p><p id="modalReporter" class="font-semibold text-slate-900 mt-0.5"></p></div>
@@ -454,56 +451,45 @@
           <div><p class="text-xs text-slate-500">접수일자 / 접수번호</p><p id="modalDateAndNo" class="font-medium text-slate-800 mt-0.5 tabular-nums text-xs"></p></div>
           <div><p class="text-xs text-slate-500">종목코드 / 고유번호</p><p id="modalCodes" class="font-medium text-slate-800 mt-0.5 tabular-nums text-xs"></p></div>
         </div>
-
         <div class="grid grid-cols-3 gap-2.5 text-center">
           <div class="p-3 rounded-xl border border-slate-200"><p class="text-xs text-slate-500">증감 주식수</p><p id="modalDeltaShares" class="text-base font-bold mt-1 tabular-nums"></p></div>
           <div class="p-3 rounded-xl border border-slate-200"><p class="text-xs text-slate-500">변동 후 보유</p><p id="modalTotalShares" class="text-base font-bold text-slate-900 mt-1 tabular-nums"></p></div>
           <div class="p-3 rounded-xl border border-slate-200"><p class="text-xs text-slate-500">지분율 (증감)</p><p id="modalRate" class="text-base font-bold text-slate-900 mt-1 tabular-nums"></p></div>
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
           <div>
             <label for="modalUnitPriceInput" class="block text-xs font-semibold text-slate-700 mb-1">기준 주가 / 매입단가 (원)</label>
-            <input id="modalUnitPriceInput" type="number" min="0" step="100" placeholder="예: 58000" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 tabular-nums" />
+            <input id="modalUnitPriceInput" type="number" min="0" step="100" placeholder="예: 58000" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-200 rounded-lg tabular-nums" />
           </div>
           <div class="flex flex-col justify-center">
             <p class="text-xs text-slate-500">계산된 추정 거래금액</p>
             <p id="modalEstimatedAmount" class="text-base font-bold text-slate-900 mt-0.5 tabular-nums">-</p>
           </div>
         </div>
-
         <div>
-          <label for="modalMemoInput" class="block text-xs font-semibold text-slate-700 mb-1.5">개인 투자 메모 (브라우저 자동 저장)</label>
-          <textarea id="modalMemoInput" rows="3" placeholder="예: 비대표이사 임원 장내매수 지속 여부 추적 필요..." class="w-full p-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <label for="modalMemoInput" class="block text-xs font-semibold text-slate-700 mb-1.5">보고사유 / 개인 투자 메모</label>
+          <textarea id="modalMemoInput" rows="3" class="w-full p-2.5 text-sm border border-slate-200 rounded-xl"></textarea>
         </div>
       </div>
-
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
-        <a id="modalDartLink" href="https://dart.fss.or.kr/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-indigo-600 hover:text-indigo-700">
-          <i data-lucide="external-link" class="w-4 h-4"></i>
-          DART 전자공시 원문 보기
-        </a>
+        <a id="modalDartLink" href="https://dart.fss.or.kr/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-indigo-600 hover:text-indigo-700"><i data-lucide="external-link" class="w-4 h-4"></i>DART 전자공시 원문 보기</a>
         <button id="saveMemoBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">메모 저장</button>
       </div>
     </div>
   </div>
 
-  <!-- Google Sheets Auto-Sync Modal -->
+  <!-- Google Sheets Bidirectional Sync Modal -->
   <div id="sheetsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
-            <i data-lucide="sheet" class="w-5 h-5"></i>
-          </div>
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0"><i data-lucide="sheet" class="w-5 h-5"></i></div>
           <div>
-            <h3 class="text-base font-bold text-slate-900">구글 스프레드시트 자동 입력 설정</h3>
-            <p class="text-xs text-slate-500 mt-0.5">JSON 파일을 불러올 때마다 내 구글 시트에 내부자거래 상세내역을 자동으로 누적 저장합니다.</p>
+            <h3 class="text-base font-bold text-slate-900">구글 스프레드시트 양방향 연동 설정</h3>
+            <p class="text-xs text-slate-500 mt-0.5">접속 시 구글 시트 데이터를 자동으로 불러오고(GET), JSON 업로드 시 시트로 자동 전송(POST)합니다.</p>
           </div>
         </div>
-        <button id="closeSheetsModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <button id="closeSheetsModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
       <div class="p-5 space-y-4 overflow-y-auto custom-scrollbar text-sm">
@@ -511,14 +497,14 @@
           <label for="sheetsUrlInput" class="block text-xs font-semibold text-slate-800">Google Apps Script 웹 앱 URL</label>
           <input id="sheetsUrlInput" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none pt-1">
-            <input id="sheetsAutoSyncCb" type="checkbox" class="rounded text-emerald-600 focus:ring-emerald-500" checked />
-            <span>JSON/CSV 파일을 불러오면 자동으로 내 구글 시트에 입력하기 (중복·증감0·자사주상여금 제외)</span>
+            <input id="sheetsAutoSyncCb" type="checkbox" class="rounded text-emerald-600" checked />
+            <span>페이지 접속 시 자동 불러오기 및 JSON 업로드 시 자동 전송</span>
           </label>
         </div>
 
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <p class="text-xs font-bold text-slate-800">1회 설정 방법 (무료 · 1분 소요)</p>
+            <p class="text-xs font-bold text-slate-800">양방향 Apps Script 코드 (doGet + doPost + 일일 자동수집)</p>
             <button id="copyAppsScriptBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-900 text-white hover:bg-slate-800 transition">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>
               Apps Script 코드 복사
@@ -530,14 +516,18 @@
 
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
         <button id="clearSheetsUrlBtn" type="button" class="px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">연동 해제</button>
-        <div class="flex items-center gap-2">
-          <button id="syncNowSheetsBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-emerald-300 bg-white text-emerald-700 hover:bg-emerald-50 transition">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="pullNowSheetsBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-indigo-300 bg-white text-indigo-700 hover:bg-indigo-50 transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            시트에서 불러오기
+          </button>
+          <button id="syncNowSheetsBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-emerald-300 bg-white text-emerald-700 hover:bg-emerald-50 transition">
             <i data-lucide="send" class="w-4 h-4"></i>
-            현재 데이터 지금 전송
+            시트로 전송
           </button>
           <button id="saveSheetsConfigBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition">
             <i data-lucide="check" class="w-4 h-4"></i>
-            설정 저장
+            저장 및 불러오기
           </button>
         </div>
       </div>
@@ -552,9 +542,7 @@
       'use strict';
 
       const storage = {
-        get(key, fallback) {
-          try { const v = window.localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; }
-        },
+        get(key, fallback) { try { const v = window.localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
         set(key, val) { try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} },
         remove(key) { try { window.localStorage.removeItem(key); } catch (e) {} }
       };
@@ -574,7 +562,7 @@
       const NON_CEO_BUY_THRESHOLD = 50000000;
 
       const state = {
-        mode: 'demo',
+        mode: 'demo', // 'demo' | 'sheets' | 'imported'
         activeTab: 'dashboard',
         guideOs: (navigator.platform || '').toLowerCase().includes('mac') ? 'mac' : 'windows',
         startDate: defaultStartDate,
@@ -588,11 +576,13 @@
         sortField: 'rcept_dt',
         sortDir: 'desc',
         records: DEMO_RECORDS.slice(),
+        majorRelated: new Set(['링네트|이주석', '롯데지주|신유열']),
         watchlist: storage.get('opendart_watchlist', ['005930']),
         notes: storage.get('opendart_notes', {}),
         customPrices: storage.get('opendart_custom_prices', {}),
         sheetsUrl: storage.get('opendart_sheets_url', ''),
         sheetsAutoSync: storage.get('opendart_sheets_autosync', true),
+        isFetchingSheets: false,
         selectedRecordId: null
       };
 
@@ -600,6 +590,8 @@
         modeBadge: document.getElementById('modeBadge'),
         demoNoticeStrip: document.getElementById('demoNoticeStrip'),
         demoGoGuideBtn: document.getElementById('demoGoGuideBtn'),
+        refreshSheetsBtn: document.getElementById('refreshSheetsBtn'),
+        refreshSheetsIcon: document.getElementById('refreshSheetsIcon'),
         openSheetsModalBtn: document.getElementById('openSheetsModalBtn'),
         sheetsStatusDot: document.getElementById('sheetsStatusDot'),
         sheetsBtnLabel: document.getElementById('sheetsBtnLabel'),
@@ -610,6 +602,7 @@
         copyAppsScriptBtn: document.getElementById('copyAppsScriptBtn'),
         appsScriptCodeBlock: document.getElementById('appsScriptCodeBlock'),
         clearSheetsUrlBtn: document.getElementById('clearSheetsUrlBtn'),
+        pullNowSheetsBtn: document.getElementById('pullNowSheetsBtn'),
         syncNowSheetsBtn: document.getElementById('syncNowSheetsBtn'),
         saveSheetsConfigBtn: document.getElementById('saveSheetsConfigBtn'),
         loadDemoBtn: document.getElementById('loadDemoBtn'),
@@ -763,6 +756,8 @@
       function isNonCeoBigBuy(rec) {
         if (parseNum(rec.sp_stock_lmp_irds_cnt) <= 0) return false;
         if (parseNum(rec.sp_stock_lmp_rate) >= 10) return false;
+        const relKey = `${String(rec.corp_name || '').trim()}|${String(rec.repror || '').trim()}`;
+        if (state.majorRelated.has(relKey)) return false;
         const reason = String(state.notes[rec.rcept_no] || rec.note || '').replace(/\s+/g, '');
         if (reason.includes('주식매수선택권') || reason.includes('주식매수선택') || reason.includes('스톡옵션')) return false;
         return isNonCeoExecutive(rec) && getTradeAmount(rec) >= NON_CEO_BUY_THRESHOLD;
@@ -798,7 +793,7 @@
           if (state.direction !== 'ALL' && getDirection(rec) !== state.direction) return false;
           if (state.watchlistOnly && !isWatchlisted(rec)) return false;
           if (q) {
-            const hay = [rec.corp_name, rec.stock_code, rec.repror, rec.isu_exctv_ofcps, rec.report_nm, state.notes[rec.rcept_no] || ''].join(' ').toLowerCase();
+            const hay = [rec.corp_name, rec.stock_code, rec.repror, rec.isu_exctv_ofcps, rec.report_nm, state.notes[rec.rcept_no] || rec.note || ''].join(' ').toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -817,551 +812,61 @@
         return filtered;
       }
 
-      function generateAppsScriptCode() {
-        const typesList = JSON.stringify(state.reportTypes.length ? state.reportTypes : ['D002', 'D005', 'D001']);
-        const marketVal = state.market === 'ALL' ? '' : state.market;
-        return `/**
- * OpenDART 내부자거래 구글 서버 자동 수집기 (병렬 배치 · 6분 타임아웃 방지 버전)
- * 1) 프로젝트 설정 > 스크립트 속성에 DART_API_KEY 등록
- * 2) 트리거 > collectDailyInsiderToSheet 를 매일 오후 6시~7시로 등록
- */
-const REPORT_TYPES = ${typesList};
-const CORP_CLS = "${marketVal}";
-const FALLBACK_SPREADSHEET_ID = "12lybWrcDFINpA3VvuUud5UdTrSdD3Qt3YAlr2duTbTs";
-const MAX_RUNTIME_MS = 270000;
-
-function formatStockCode_(raw) {
-  const s = String(raw == null ? "" : raw).trim();
-  if (!s) return "";
-  return /^\\d+$/.test(s) ? s.padStart(6, "0") : s;
-}
-
-function isTreasuryBonusReason_(memo) {
-  const norm = String(memo || "").replace(/\\s+/g, "");
-  return norm.indexOf("자사주상여금") >= 0 || norm.indexOf("자사주상여") >= 0 || norm.indexOf("자기주식상여") >= 0;
-}
-
-function isStockOptionReason_(reason) {
-  const norm = String(reason || "").replace(/\\s+/g, "");
-  return norm.indexOf("주식매수선택권") >= 0 || norm.indexOf("주식매수선택") >= 0 || norm.indexOf("스톡옵션") >= 0;
-}
-
-function isNonCeoBigBuy_(ofcps, rgistAt, deltaShares, tradeAmount, stockRate, reason) {
-  if (deltaShares <= 0 || tradeAmount < 50000000) return false;
-  if (isStockOptionReason_(reason)) return false;
-  const rate = Number(String(stockRate || 0).replace(/,/g, "")) || 0;
-  if (rate >= 10) return false;
-  const pos = String(ofcps || "").trim();
-  const reg = String(rgistAt || "").trim();
-  if (reg.indexOf("임원") < 0) return false;
-  const combined = pos + " " + reg;
-  if (combined.indexOf("대표이사") >= 0 || combined.indexOf("최대주주") >= 0 || /\\bceo\\b/i.test(combined)) return false;
-  return true;
-}
-
-function getOrCreateInsiderSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(FALLBACK_SPREADSHEET_ID);
-  const sheet = ss.getSheetByName("내부자거래") || ss.insertSheet("내부자거래");
-  const headers = [
-    "접수일자", "시장", "종목명", "종목코드", "보고자", "직위", "등기여부",
-    "공시유형", "증감주식수", "변동후보유", "지분율(%)", "지분율증감(%p)",
-    "추정단가(원)", "추정금액(원)", "비대표이사5천만+", "접수번호", "DART링크", "메모"
-  ];
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(headers);
-    sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#f1f5f9");
-    sheet.setFrozenRows(1);
-  }
-  sheet.getRange("D:D").setNumberFormat("@");
-  sheet.getRange("P:P").setNumberFormat("@");
-  return { sheet, headers };
-}
-
-function getOrCreateMajorRelatedSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(FALLBACK_SPREADSHEET_ID);
-  const sheet = ss.getSheetByName("대주주_특수관계인") || ss.insertSheet("대주주_특수관계인");
-  const headers = ["종목명", "보고자", "구분", "근거공시", "등록일"];
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(headers);
-    sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#f1f5f9");
-    sheet.setFrozenRows(1);
-  }
-  return sheet;
-}
-
-function getMajorRelatedSet_() {
-  const sheet = getOrCreateMajorRelatedSheet_();
-  const set = new Set();
-  const lastRow = sheet.getLastRow();
-  if (lastRow > 1) {
-    sheet.getRange(2, 1, lastRow - 1, 2).getValues().forEach(r => {
-      const corp = String(r[0] || "").trim();
-      const name = String(r[1] || "").trim();
-      if (corp && name) set.add(corp + "|" + name);
-    });
-  }
-  return set;
-}
-
-function addMajorRelatedParty_(corpName, repror, category, rceptNo) {
-  const sheet = getOrCreateMajorRelatedSheet_();
-  const set = getMajorRelatedSet_();
-  const key = String(corpName || "").trim() + "|" + String(repror || "").trim();
-  if (!corpName || !repror || set.has(key)) return;
-  const todayStr = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd");
-  const basis = rceptNo ? ("주식등의대량보유상황보고서(일반) [" + rceptNo + "]") : "주식등의대량보유상황보고서(일반)";
-  sheet.appendRow([String(corpName).trim(), String(repror).trim(), category || "대주주·특수관계인", basis, todayStr]);
-}
-
-function checkMajorRelatedParty_(apiKey, corpCode, corpName, repror, d001DocCache) {
-  try {
-    const targetName = String(repror || "").replace(/\\s+/g, "").trim();
-    if (!corpCode || !targetName || targetName.length < 2) return { isRelated: false, rceptNo: "" };
-    if (!d001DocCache[corpCode]) {
-      const now = new Date();
-      const endDe = Utilities.formatDate(now, "Asia/Seoul", "yyyyMMdd");
-      const bgnDe = Utilities.formatDate(new Date(now.getTime() - 1095 * 86400000), "Asia/Seoul", "yyyyMMdd");
-      const listUrl = "https://opendart.fss.or.kr/api/list.json?crtfc_key=" + encodeURIComponent(apiKey)
-        + "&corp_code=" + encodeURIComponent(corpCode) + "&bgn_de=" + bgnDe + "&end_de=" + endDe
-        + "&pblntf_ty=D&pblntf_detail_ty=D001&page_no=1&page_count=20";
-      const listData = fetchDartJsonSafe_(listUrl);
-      let normalFiling = null;
-      if (listData.status === "000" && Array.isArray(listData.list)) {
-        normalFiling = listData.list.find(it => String(it.report_nm || "").indexOf("일반") >= 0) || listData.list[0];
-      }
-      if (!normalFiling || !normalFiling.rcept_no) {
-        d001DocCache[corpCode] = { text: "", rceptNo: "", flrNm: "" };
-      } else {
-        const res = UrlFetchApp.fetch("https://opendart.fss.or.kr/api/document.xml?crtfc_key=" + encodeURIComponent(apiKey) + "&rcept_no=" + encodeURIComponent(normalFiling.rcept_no), { muteHttpExceptions: true });
-        let combinedXml = "";
-        const bytes = res.getContent();
-        if (bytes && bytes.length >= 4 && bytes[0] === 80 && bytes[1] === 75) {
-          Utilities.unzip(res.getBlob().setContentType("application/zip")).forEach(f => {
-            let t = f.getDataAsString("UTF-8");
-            if (!/[가-힣]/.test(t)) t = f.getDataAsString("EUC-KR");
-            combinedXml += " " + t;
-          });
+      /** 양방향 GET: 구글 시트(Apps Script doGet)에서 실제 데이터 불러오기 */
+      async function loadFromGoogleSheets(silent = false) {
+        const url = (state.sheetsUrl || '').trim();
+        if (!url) {
+          if (!silent) showToast('먼저 Google Apps Script 웹 앱 URL을 저장해 주세요.', 'warning');
+          return false;
         }
-        d001DocCache[corpCode] = { text: combinedXml.replace(/<[^>]+>/g, " ").replace(/\\s+/g, ""), rceptNo: normalFiling.rcept_no, flrNm: String(normalFiling.flr_nm || "").replace(/\\s+/g, "") };
-      }
-      Utilities.sleep(100);
-    }
-    const cached = d001DocCache[corpCode];
-    if (cached.flrNm && cached.flrNm.indexOf(targetName) >= 0) { addMajorRelatedParty_(corpName, repror, "대주주(대표보고자)", cached.rceptNo); return { isRelated: true, rceptNo: cached.rceptNo }; }
-    if (cached.text && cached.text.indexOf(targetName) >= 0) { addMajorRelatedParty_(corpName, repror, "대주주·특수관계인", cached.rceptNo); return { isRelated: true, rceptNo: cached.rceptNo }; }
-    return { isRelated: false, rceptNo: "" };
-  } catch (e) { return { isRelated: false, rceptNo: "" }; }
-}
-
-function getExistingKeySet_(sheet) {
-  const existingKeys = new Set();
-  const lastRow = sheet.getLastRow();
-  if (lastRow > 1) {
-    sheet.getRange(2, 1, lastRow - 1, 16).getValues().forEach(r => existingKeys.add(String(r[15]) + "|" + String(r[4])));
-  }
-  return existingKeys;
-}
-
-function fixExistingStockCodes() {
-  const { sheet } = getOrCreateInsiderSheet_();
-  const lastRow = sheet.getLastRow();
-  if (lastRow <= 1) return;
-  const range = sheet.getRange(2, 4, lastRow - 1, 1);
-  range.setNumberFormat("@");
-  range.setValues(range.getValues().map(row => [formatStockCode_(row[0])]));
-}
-
-function deleteZeroDeltaRows() {
-  const { sheet, headers } = getOrCreateInsiderSheet_();
-  const lastRow = sheet.getLastRow();
-  if (lastRow <= 1) return;
-  const numCols = Math.max(sheet.getLastColumn(), headers.length);
-  const allRows = sheet.getRange(2, 1, lastRow - 1, numCols).getValues();
-  const keptRows = allRows.filter(row => (Number(String(row[8] == null ? 0 : row[8]).replace(/,/g, "")) || 0) !== 0);
-  sheet.getRange(2, 1, lastRow - 1, numCols).clearContent().setBackground(null);
-  sheet.getRange("D:D").setNumberFormat("@");
-  sheet.getRange("P:P").setNumberFormat("@");
-  if (keptRows.length > 0) {
-    keptRows.forEach(r => { r[3] = formatStockCode_(r[3]); r[15] = String(r[15] || ""); });
-    sheet.getRange(2, 1, keptRows.length, numCols).setValues(keptRows);
-    keptRows.forEach((row, idx) => { if (String(row[14]) === "Y") sheet.getRange(idx + 2, 1, 1, numCols).setBackground("#ecfdf5"); });
-  }
-}
-
-function deleteTreasuryBonusRows() {
-  const { sheet, headers } = getOrCreateInsiderSheet_();
-  const lastRow = sheet.getLastRow();
-  if (lastRow <= 1) return;
-  const numCols = Math.max(sheet.getLastColumn(), headers.length);
-  const allRows = sheet.getRange(2, 1, lastRow - 1, numCols).getValues();
-  const keptRows = allRows.filter(row => !isTreasuryBonusReason_(row[17]));
-  sheet.getRange(2, 1, lastRow - 1, numCols).clearContent().setBackground(null);
-  sheet.getRange("D:D").setNumberFormat("@");
-  sheet.getRange("P:P").setNumberFormat("@");
-  if (keptRows.length > 0) {
-    keptRows.forEach(r => { r[3] = formatStockCode_(r[3]); r[15] = String(r[15] || ""); });
-    sheet.getRange(2, 1, keptRows.length, numCols).setValues(keptRows);
-    keptRows.forEach((row, idx) => { if (String(row[14]) === "Y") sheet.getRange(idx + 2, 1, 1, numCols).setBackground("#ecfdf5"); });
-  }
-}
-
-function appendUniqueRecords_(records) {
-  const { sheet, headers } = getOrCreateInsiderSheet_();
-  const existingKeys = getExistingKeySet_(sheet);
-  const rowsToInsert = [];
-  const highlightOffsets = [];
-
-  records.forEach(r => {
-    const deltaShares = Number(String(r.sp_stock_lmp_irds_cnt || 0).replace(/,/g, "")) || 0;
-    if (deltaShares === 0 || isTreasuryBonusReason_(r.memo)) return;
-    const key = String(r.rcept_no || "") + "|" + String(r.repror || "");
-    if (existingKeys.has(key)) return;
-    existingKeys.add(key);
-    const isBigBuy = Boolean(r.is_non_ceo_50m_buy);
-    rowsToInsert.push([
-      r.rcept_dt || "", r.market_label || "", r.corp_name || "", formatStockCode_(r.stock_code),
-      r.repror || "", r.isu_exctv_ofcps || "-", r.isu_exctv_rgist_at || "-", r.report_type || "",
-      deltaShares, Number(String(r.sp_stock_lmp_cnt || 0).replace(/,/g, "")) || 0,
-      Number(String(r.sp_stock_lmp_rate || 0).replace(/,/g, "")) || 0,
-      Number(String(r.sp_stock_lmp_irds_rate || 0).replace(/,/g, "")) || 0,
-      Number(r.unit_price || 0) || 0, Number(r.trade_amount || 0) || 0,
-      isBigBuy ? "Y" : "N", String(r.rcept_no || ""),
-      r.dart_url || ("https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + (r.rcept_no || "")),
-      r.memo || ""
-    ]);
-    if (isBigBuy) highlightOffsets.push(rowsToInsert.length - 1);
-  });
-
-  if (rowsToInsert.length === 0) return 0;
-  const startRow = sheet.getLastRow() + 1;
-  sheet.getRange(startRow, 4, rowsToInsert.length, 1).setNumberFormat("@");
-  sheet.getRange(startRow, 16, rowsToInsert.length, 1).setNumberFormat("@");
-  sheet.getRange(startRow, 1, rowsToInsert.length, headers.length).setValues(rowsToInsert);
-  highlightOffsets.forEach(offset => sheet.getRange(startRow + offset, 1, 1, headers.length).setBackground("#ecfdf5"));
-  return rowsToInsert.length;
-}
-
-function marketLabel_(cls) { return cls === "Y" ? "KOSPI" : (cls === "K" ? "KOSDAQ" : (cls === "N" ? "KONEX" : "기타")); }
-
-function fetchDartJsonSafe_(url) {
-  try {
-    const res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
-    return res.getResponseCode() === 200 ? JSON.parse(res.getContentText("UTF-8")) : { status: "HTTP", list: [] };
-  } catch (e) { return { status: "ERR", list: [] }; }
-}
-
-function fetchJsonBatch_(urls, batchSize) {
-  const results = [];
-  const size = batchSize || 15;
-  for (let i = 0; i < urls.length; i += size) {
-    const chunk = urls.slice(i, i + size).map(u => ({ url: u, muteHttpExceptions: true }));
-    try {
-      UrlFetchApp.fetchAll(chunk).forEach(res => {
-        try { results.push(res.getResponseCode() === 200 ? JSON.parse(res.getContentText("UTF-8")) : { status: "HTTP", list: [] }); }
-        catch (e) { results.push({ status: "PARSE_ERR", list: [] }); }
-      });
-    } catch (e) { chunk.forEach(() => results.push({ status: "BATCH_ERR", list: [] })); }
-    Utilities.sleep(100);
-  }
-  return results;
-}
-
-function parseNumCell_(text) {
-  const cleaned = String(text || "").split("(")[0].replace(/[^0-9.\\-]/g, "");
-  if (!cleaned || cleaned === "-" || cleaned === ".") return 0;
-  const n = Number(cleaned);
-  return isFinite(n) ? n : 0;
-}
-
-function parseUnitPriceFromResponse_(res) {
-  try {
-    const bytes = res.getContent();
-    if (!bytes || bytes.length < 4 || bytes[0] !== 80 || bytes[1] !== 75) return { unit_price: 0, trade_amount: 0, reason: "" };
-    const files = Utilities.unzip(res.getBlob().setContentType("application/zip"));
-    let xmlText = "";
-    for (let i = 0; i < files.length; i++) {
-      let t = files[i].getDataAsString("UTF-8");
-      if (!/[가-힣]/.test(t)) t = files[i].getDataAsString("EUC-KR");
-      if (t.indexOf("단가") >= 0 || t.indexOf("세부변동") >= 0) { xmlText = t; break; }
-    }
-    if (!xmlText && files.length > 0) {
-      xmlText = files[0].getDataAsString("UTF-8");
-      if (!/[가-힣]/.test(xmlText)) xmlText = files[0].getDataAsString("EUC-KR");
-    }
-    const idx = xmlText.lastIndexOf("세부변동");
-    const scope = idx >= 0 ? xmlText.slice(idx) : xmlText;
-    const tableMatches = scope.match(/<TABLE(?:\\s|>)[\\s\\S]*?<\\/TABLE>/gi) || [];
-    let targetTable = tableMatches.find(t => t.indexOf("단가") >= 0) || "";
-    if (!targetTable) return { unit_price: 0, trade_amount: 0, reason: "" };
-    const trMatches = targetTable.match(/<TR[\\s\\S]*?<\\/TR>/gi) || [];
-    let totalAmount = 0, totalQty = 0, sumRowPrice = 0;
-    const reasons = [];
-    trMatches.forEach(tr => {
-      const cellMatches = tr.match(/<T[DEUH][^>]*?\\/>|<T[DEUH][^>]*>[\\s\\S]*?<\\/T[DEUH]>/gi) || [];
-      if (cellMatches.length < 7) return;
-      const cells = cellMatches.map(c => c.replace(/<[^>]+>/g, " ").replace(/&nbsp;/gi, " ").replace(/\\s+/g, " ").trim());
-      const first = cells[0].replace(/\\s+/g, "");
-      if (first.indexOf("보고사유") >= 0 || first.indexOf("변동전") >= 0 || first.indexOf("소유주식") >= 0) return;
-      const qty = Math.abs(parseNumCell_(cells[4]));
-      const price = parseNumCell_(cells[6]);
-      if (first.indexOf("합계") >= 0) { if (price > 0) sumRowPrice = price; return; }
-      if (cells[0] && cells[0] !== "-" && reasons.indexOf(cells[0]) < 0) reasons.push(cells[0]);
-      if (qty > 0 && price > 0) { totalAmount += qty * price; totalQty += qty; }
-    });
-    if (totalQty > 0 && totalAmount > 0) return { unit_price: Math.round(totalAmount / totalQty), trade_amount: Math.round(totalAmount), reason: reasons.slice(0, 2).join(", ") };
-    if (sumRowPrice > 0) return { unit_price: Math.round(sumRowPrice), trade_amount: 0, reason: reasons.slice(0, 2).join(", ") };
-    return { unit_price: 0, trade_amount: 0, reason: reasons.slice(0, 2).join(", ") };
-  } catch (e) { return { unit_price: 0, trade_amount: 0, reason: "" }; }
-}
-
-function collectDailyInsiderToSheet() {
-  const startTime = Date.now();
-  const apiKey = PropertiesService.getScriptProperties().getProperty("DART_API_KEY");
-  if (!apiKey) throw new Error("프로젝트 설정 > 스크립트 속성에 DART_API_KEY를 먼저 등록해 주세요.");
-  const { sheet } = getOrCreateInsiderSheet_();
-  const existingKeys = getExistingKeySet_(sheet);
-  const today = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyyMMdd");
-  const rawItems = [];
-
-  REPORT_TYPES.forEach(detailTy => {
-    let pageNo = 1;
-    while (true) {
-      let url = "https://opendart.fss.or.kr/api/list.json?crtfc_key=" + encodeURIComponent(apiKey)
-        + "&bgn_de=" + today + "&end_de=" + today + "&pblntf_ty=D&pblntf_detail_ty=" + detailTy + "&page_no=" + pageNo + "&page_count=100";
-      if (CORP_CLS) url += "&corp_cls=" + CORP_CLS;
-      const data = fetchDartJsonSafe_(url);
-      if (data.status !== "000" || !Array.isArray(data.list)) break;
-      data.list.forEach(it => { it.report_type = detailTy; rawItems.push(it); });
-      if (pageNo >= Number(data.total_page || 1)) break;
-      pageNo++;
-    }
-  });
-  if (rawItems.length === 0) return;
-
-  const eleMap = {}, majMap = {};
-  const d002Corps = Array.from(new Set(rawItems.filter(i => i.report_type === "D002" && i.corp_code).map(i => i.corp_code)));
-  fetchJsonBatch_(d002Corps.map(c => "https://opendart.fss.or.kr/api/elestock.json?crtfc_key=" + encodeURIComponent(apiKey) + "&corp_code=" + c), 15).forEach(ele => {
-    if (ele.status === "000" && Array.isArray(ele.list)) ele.list.forEach(row => { if (row.rcept_no) (eleMap[row.rcept_no] = eleMap[row.rcept_no] || []).push(row); });
-  });
-  const d001Corps = Array.from(new Set(rawItems.filter(i => i.report_type === "D001" && i.corp_code).map(i => i.corp_code)));
-  fetchJsonBatch_(d001Corps.map(c => "https://opendart.fss.or.kr/api/majorstock.json?crtfc_key=" + encodeURIComponent(apiKey) + "&corp_code=" + c), 15).forEach(maj => {
-    if (maj.status === "000" && Array.isArray(maj.list)) maj.list.forEach(row => { if (row.rcept_no) (majMap[row.rcept_no] = majMap[row.rcept_no] || []).push(row); });
-  });
-
-  const records = [];
-  rawItems.forEach(item => {
-    const rno = item.rcept_no || "";
-    const dt = item.rcept_dt || today;
-    const dtFmt = dt.length === 8 ? (dt.slice(0,4) + "-" + dt.slice(4,6) + "-" + dt.slice(6,8)) : dt;
-    if (item.report_type === "D002" && eleMap[rno]) {
-      eleMap[rno].forEach(e => records.push({ rcept_dt: e.rcept_dt || dtFmt, market_label: marketLabel_(item.corp_cls), corp_code: e.corp_code || item.corp_code || "", corp_name: e.corp_name || item.corp_name, stock_code: (item.stock_code || "").trim(), repror: e.repror || item.flr_nm || "-", isu_exctv_ofcps: e.isu_exctv_ofcps || "-", isu_exctv_rgist_at: e.isu_exctv_rgist_at || "-", report_type: "D002", sp_stock_lmp_irds_cnt: e.sp_stock_lmp_irds_cnt || 0, sp_stock_lmp_cnt: e.sp_stock_lmp_cnt || 0, sp_stock_lmp_rate: e.sp_stock_lmp_rate || 0, sp_stock_lmp_irds_rate: e.sp_stock_lmp_irds_rate || 0, rcept_no: rno }));
-    } else if (item.report_type === "D001" && majMap[rno]) {
-      majMap[rno].forEach(m => records.push({ rcept_dt: m.rcept_dt || dtFmt, market_label: marketLabel_(item.corp_cls), corp_name: m.corp_name || item.corp_name, stock_code: (item.stock_code || "").trim(), repror: m.repror || item.flr_nm || "-", isu_exctv_ofcps: "-", isu_exctv_rgist_at: "-", report_type: "D001", sp_stock_lmp_irds_cnt: m.stkqy_irds || 0, sp_stock_lmp_cnt: m.stkqy || 0, sp_stock_lmp_rate: m.stkrt || 0, sp_stock_lmp_irds_rate: m.stkrt_irds || 0, rcept_no: rno }));
-    }
-  });
-
-  const newNonZero = records.filter(r => (Number(String(r.sp_stock_lmp_irds_cnt || 0).replace(/,/g, "")) || 0) !== 0 && !existingKeys.has(String(r.rcept_no || "") + "|" + String(r.repror || "")));
-  const uniqueNewRcepts = Array.from(new Set(newNonZero.map(r => r.rcept_no).filter(Boolean)));
-  const docCache = {};
-  for (let i = 0; i < uniqueNewRcepts.length; i += 10) {
-    if (Date.now() - startTime > MAX_RUNTIME_MS) break;
-    const chunk = uniqueNewRcepts.slice(i, i + 10);
-    const reqs = chunk.map(rno => ({ url: "https://opendart.fss.or.kr/api/document.xml?crtfc_key=" + encodeURIComponent(apiKey) + "&rcept_no=" + encodeURIComponent(rno), muteHttpExceptions: true }));
-    try { UrlFetchApp.fetchAll(reqs).forEach((res, idx) => { docCache[chunk[idx]] = parseUnitPriceFromResponse_(res); }); } catch (e) {}
-    Utilities.sleep(100);
-  }
-
-  const majorRelatedSet = getMajorRelatedSet_();
-  const d001DocCache = {};
-  newNonZero.forEach(r => {
-    const delta = Number(String(r.sp_stock_lmp_irds_cnt || 0).replace(/,/g, "")) || 0;
-    const info = docCache[r.rcept_no];
-    if (info && info.unit_price > 0) {
-      r.unit_price = info.unit_price;
-      r.trade_amount = info.trade_amount > 0 ? info.trade_amount : Math.round(Math.abs(delta) * info.unit_price);
-      let bigBuy = isNonCeoBigBuy_(r.isu_exctv_ofcps, r.isu_exctv_rgist_at, delta, r.trade_amount, r.sp_stock_lmp_rate, info.reason || r.memo);
-      if (bigBuy) {
-        const relKey = String(r.corp_name || "").trim() + "|" + String(r.repror || "").trim();
-        if (majorRelatedSet.has(relKey)) { bigBuy = false; }
-        else if (Date.now() - startTime < MAX_RUNTIME_MS && r.corp_code) {
-          const chk = checkMajorRelatedParty_(apiKey, r.corp_code, r.corp_name, r.repror, d001DocCache);
-          if (chk.isRelated) { majorRelatedSet.add(relKey); bigBuy = false; }
+        state.isFetchingSheets = true;
+        el.refreshSheetsBtn.disabled = true;
+        el.refreshSheetsIcon.classList.add('animate-spin');
+        try {
+          const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const list = Array.isArray(data.records) ? data.records : (Array.isArray(data) ? data : []);
+          if (Array.isArray(data.majorRelated)) {
+            state.majorRelated = new Set(data.majorRelated);
+          }
+          state.records = list.map(r => ({
+            ...r,
+            rcept_dt: formatDateHyphen(r.rcept_dt),
+            stock_code: /^\d+$/.test(String(r.stock_code || '').trim()) ? String(r.stock_code).trim().padStart(6, '0') : String(r.stock_code || '').trim(),
+            corp_cls: r.corp_cls || 'E',
+            report_type: r.report_type || 'D002',
+            sp_stock_lmp_cnt: parseNum(r.sp_stock_lmp_cnt),
+            sp_stock_lmp_irds_cnt: parseNum(r.sp_stock_lmp_irds_cnt),
+            sp_stock_lmp_rate: parseNum(r.sp_stock_lmp_rate),
+            sp_stock_lmp_irds_rate: parseNum(r.sp_stock_lmp_irds_rate),
+            unit_price: parseNum(r.unit_price),
+            trade_amount: parseNum(r.trade_amount)
+          }));
+          state.mode = 'sheets';
+          const dates = state.records.map(r => r.rcept_dt).filter(Boolean).sort();
+          if (dates.length > 0) {
+            state.startDate = dates[0];
+            state.endDate = dates[dates.length - 1];
+            el.startDateInput.value = state.startDate;
+            el.endDateInput.value = state.endDate;
+          }
+          renderAll();
+          showToast(`구글 시트에서 ${state.records.length}건의 실제 데이터를 불러왔습니다.`, 'success');
+          return true;
+        } catch (err) {
+          if (!silent) {
+            showToast('구글 시트 불러오기 실패 — Apps Script에 doGet()을 추가하고 새 버전으로 배포했는지 확인해 주세요.', 'error');
+          }
+          return false;
+        } finally {
+          state.isFetchingSheets = false;
+          el.refreshSheetsBtn.disabled = false;
+          el.refreshSheetsIcon.classList.remove('animate-spin');
         }
       }
-      r.is_non_ceo_50m_buy = bigBuy;
-    }
-    if (info && info.reason && !r.memo) r.memo = info.reason;
-  });
 
-  const added = appendUniqueRecords_(newNonZero);
-  Logger.log(today + " 수집 완료: 신규 " + added + "건 추가 (소요 " + Math.round((Date.now() - startTime) / 1000) + "초)");
-}
-
-function doPost(e) {
-  const payload = JSON.parse(e.postData.contents);
-  const added = appendUniqueRecords_(Array.isArray(payload.records) ? payload.records : []);
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, added: added })).setMimeType(ContentService.MimeType.JSON);
-}`;
-      }
-
-      function generatePythonScript() {
-        const typesList = JSON.stringify(state.reportTypes.length ? state.reportTypes : ['D002', 'D005']);
-        const marketVal = state.market === 'ALL' ? '' : state.market;
-        return `#!/usr/bin/env python3
-"""
-OpenDART 내부자거래 매일 자동 수집기 (Windows / macOS 공용)
-- 환경변수 DART_API_KEY 자동 사용
-- Windows: python daily_opendart_insider.py [YYYYMMDD] [YYYYMMDD]
-- macOS:   python3 daily_opendart_insider.py [YYYYMMDD] [YYYYMMDD]
-"""
-import datetime, io, json, os, re, sys, urllib.parse, urllib.request, zipfile
-
-API_KEY = (os.environ.get("DART_API_KEY") or os.environ.get("OPENDART_API_KEY") or "").strip()
-REPORT_TYPES = ${typesList}
-CORP_CLS = "${marketVal}"
-
-
-def fetch_json(url: str) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": "OpenDART-Daily-Tracker/2.0"})
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return json.loads(resp.read().decode("utf-8"))
-
-
-def parse_num_cell(text: str) -> float:
-    cleaned = re.sub(r"[^0-9.\\-]", "", str(text or "").split("(")[0])
-    if not cleaned or cleaned in ("-", "."):
-        return 0.0
-    try:
-        return float(cleaned)
-    except ValueError:
-        return 0.0
-
-
-def fetch_unit_price_from_doc(rcept_no: str) -> dict:
-    try:
-        url = "https://opendart.fss.or.kr/api/document.xml?" + urllib.parse.urlencode({"crtfc_key": API_KEY, "rcept_no": rcept_no})
-        req = urllib.request.Request(url, headers={"User-Agent": "OpenDART-Daily-Tracker/2.0"})
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            raw = resp.read()
-        if not raw or raw[:2] != b"PK":
-            return {"unit_price": 0, "trade_amount": 0, "note": ""}
-        xml_text = ""
-        with zipfile.ZipFile(io.BytesIO(raw)) as zf:
-            for name in zf.namelist():
-                txt = zf.read(name).decode("utf-8", errors="ignore")
-                if "세부변동" in txt or "단가" in txt:
-                    xml_text = txt
-                    break
-        idx = xml_text.rfind("세부변동")
-        scope = xml_text[idx:] if idx >= 0 else xml_text
-        tables = re.findall(r"<TABLE(?:\\s|>)[\\s\\S]*?</TABLE>", scope, re.I)
-        target = next((t for t in tables if "단가" in t), "")
-        if not target:
-            return {"unit_price": 0, "trade_amount": 0, "note": ""}
-        total_amount, total_qty, sum_row_price, reasons = 0.0, 0.0, 0.0, []
-        for tr in re.findall(r"<TR[\\s\\S]*?</TR>", target, re.I):
-            raw_cells = re.findall(r"<T[DEUH][^>]*?/>|<T[DEUH][^>]*>[\\s\\S]*?</T[DEUH]>", tr, re.I)
-            if len(raw_cells) < 7:
-                continue
-            cells = [re.sub(r"\\s+", " ", re.sub(r"<[^>]+>", " ", c).replace("&nbsp;", " ")).strip() for c in raw_cells]
-            first = cells[0].replace(" ", "")
-            if "보고사유" in first or "변동전" in first:
-                continue
-            qty, price = abs(parse_num_cell(cells[4])), parse_num_cell(cells[6])
-            if "합계" in first:
-                if price > 0:
-                    sum_row_price = price
-                continue
-            if cells[0] and cells[0] != "-" and cells[0] not in reasons:
-                reasons.append(cells[0])
-            if qty > 0 and price > 0:
-                total_amount += qty * price
-                total_qty += qty
-        note = ", ".join(reasons[:2])
-        if total_qty > 0 and total_amount > 0:
-            return {"unit_price": round(total_amount / total_qty), "trade_amount": round(total_amount), "note": note}
-        return {"unit_price": round(sum_row_price) if sum_row_price > 0 else 0, "trade_amount": 0, "note": note}
-    except Exception:
-        return {"unit_price": 0, "trade_amount": 0, "note": ""}
-
-
-def collect_range(bgn_de: str, end_de: str):
-    if not API_KEY:
-        print("오류: DART_API_KEY 환경변수가 설정되지 않았습니다.", file=sys.stderr)
-        sys.exit(1)
-    raw_items = []
-    for detail_ty in REPORT_TYPES:
-        page_no = 1
-        while True:
-            params = {"crtfc_key": API_KEY, "bgn_de": bgn_de, "end_de": end_de, "pblntf_ty": "D", "pblntf_detail_ty": detail_ty, "page_no": str(page_no), "page_count": "100"}
-            if CORP_CLS:
-                params["corp_cls"] = CORP_CLS
-            data = fetch_json("https://opendart.fss.or.kr/api/list.json?" + urllib.parse.urlencode(params))
-            if data.get("status") != "000":
-                break
-            for it in data.get("list", []):
-                it["report_type"] = detail_ty
-                raw_items.append(it)
-            if page_no >= int(data.get("total_page", 1)):
-                break
-            page_no += 1
-
-    ele_map = {}
-    for corp_code in sorted({i["corp_code"] for i in raw_items if i["report_type"] == "D002" and i.get("corp_code")}):
-        ele = fetch_json("https://opendart.fss.or.kr/api/elestock.json?" + urllib.parse.urlencode({"crtfc_key": API_KEY, "corp_code": corp_code}))
-        if ele.get("status") == "000":
-            for row in ele.get("list", []):
-                if row.get("rcept_no"):
-                    ele_map.setdefault(row["rcept_no"], []).append(row)
-
-    records = []
-    for item in raw_items:
-        rno = item.get("rcept_no", "")
-        dt = item.get("rcept_dt", end_de)
-        dt_fmt = f"{dt[:4]}-{dt[4:6]}-{dt[6:8]}" if len(dt) == 8 else dt
-        if item["report_type"] == "D002" and rno in ele_map:
-            for e in ele_map[rno]:
-                records.append({"rcept_no": rno, "rcept_dt": e.get("rcept_dt") or dt_fmt, "corp_cls": item.get("corp_cls", "E"), "corp_code": e.get("corp_code", ""), "stock_code": (item.get("stock_code") or "").strip(), "corp_name": e.get("corp_name") or item.get("corp_name", ""), "report_type": "D002", "report_nm": item.get("report_nm", ""), "repror": e.get("repror") or item.get("flr_nm", "-"), "isu_exctv_rgist_at": e.get("isu_exctv_rgist_at", "-"), "isu_exctv_ofcps": e.get("isu_exctv_ofcps", "-"), "isu_main_shrholdr": e.get("isu_main_shrholdr", "-"), "sp_stock_lmp_cnt": e.get("sp_stock_lmp_cnt", "0"), "sp_stock_lmp_irds_cnt": e.get("sp_stock_lmp_irds_cnt", "0"), "sp_stock_lmp_rate": e.get("sp_stock_lmp_rate", "0.00"), "sp_stock_lmp_irds_rate": e.get("sp_stock_lmp_irds_rate", "0.00")})
-
-    def _to_int(v):
-        try: return int(float(str(v or 0).replace(",", "").strip()))
-        except ValueError: return 0
-
-    records = [r for r in records if _to_int(r.get("sp_stock_lmp_irds_cnt")) != 0]
-    doc_cache = {}
-    for r in records:
-        rno = r.get("rcept_no", "")
-        if rno and rno not in doc_cache:
-            doc_cache[rno] = fetch_unit_price_from_doc(rno)
-        info = doc_cache.get(rno, {"unit_price": 0, "trade_amount": 0, "note": ""})
-        r["unit_price"] = info["unit_price"]
-        r["trade_amount"] = info["trade_amount"] if info["trade_amount"] > 0 else (abs(_to_int(r.get("sp_stock_lmp_irds_cnt"))) * info["unit_price"])
-        if info["note"]:
-            r["note"] = info["note"]
-
-    records = [r for r in records if not any(k in re.sub(r"\\s+", "", str(r.get("note") or "")) for k in ("자사주상여금", "자사주상여", "자기주식상여"))]
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    suffix = bgn_de if bgn_de == end_de else f"{bgn_de}_{end_de}"
-    json_path = os.path.join(base_dir, f"insider_{suffix}.json")
-    with open(json_path, "w", encoding="utf-8") as f:
-        json.dump(records, f, ensure_ascii=False, indent=2)
-    md_lines = [f"# OpenDART 내부자거래 정리 ({bgn_de} ~ {end_de})", f"총 {len(records)}건", ""]
-    for r in records:
-        md_lines.append(f"- [{r['rcept_dt']}] **{r['corp_name']}** ({r['stock_code']}) | {r['repror']}({r['isu_exctv_ofcps']}) | 증감: {r['sp_stock_lmp_irds_cnt']}주 — [DART](https://dart.fss.or.kr/dsaf001/main.do?rcpNo={r['rcept_no']})")
-    md_path = os.path.join(base_dir, f"insider_{suffix}.md")
-    with open(md_path, "w", encoding="utf-8") as f:
-        f.write("\\n".join(md_lines))
-    print(f"완료: {len(records)}건 저장 -> {json_path}, {md_path}")
-
-
-if __name__ == "__main__":
-    today = datetime.date.today().strftime("%Y%m%d")
-    bgn = sys.argv[1] if len(sys.argv) > 1 else today
-    end = sys.argv[2] if len(sys.argv) > 2 else bgn
-    collect_range(bgn, end)
-`;
-      }
-
+      /** 양방향 POST: 웹에서 구글 시트로 데이터 전송 */
       async function syncRecordsToGoogleSheets(rows, silentIfUnconfigured = false) {
         const url = (state.sheetsUrl || '').trim();
         if (!url) { if (!silentIfUnconfigured) showToast('먼저 Google Apps Script 웹 앱 URL을 저장해 주세요.', 'warning'); return false; }
@@ -1389,6 +894,51 @@ if __name__ == "__main__":
         } catch (err) { showToast('구글 시트 전송 중 오류가 발생했습니다.', 'error'); return false; }
       }
 
+      function generateAppsScriptCode() {
+        const typesList = JSON.stringify(state.reportTypes.length ? state.reportTypes : ['D002', 'D005', 'D001']);
+        const marketVal = state.market === 'ALL' ? '' : state.market;
+        return `// OpenDART 구글 서버 자동 수집 + 양방향 웹 연동 (doGet / doPost)
+const REPORT_TYPES = ${typesList};
+const CORP_CLS = "${marketVal}";
+const FALLBACK_SPREADSHEET_ID = "12lybWrcDFINpA3VvuUud5UdTrSdD3Qt3YAlr2duTbTs";
+
+function doGet() {
+  const { sheet } = getOrCreateInsiderSheet_();
+  const lastRow = sheet.getLastRow();
+  const majorSet = Array.from(getMajorRelatedSet_());
+  if (lastRow <= 1) return ContentService.createTextOutput(JSON.stringify({ ok: true, count: 0, records: [], majorRelated: majorSet })).setMimeType(ContentService.MimeType.JSON);
+  const values = sheet.getRange(2, 1, lastRow - 1, 18).getValues();
+  const records = [];
+  values.forEach(r => {
+    const corpName = String(r[2] || "").trim();
+    if (!corpName) return;
+    const memo = String(r[17] || "").trim();
+    if (typeof isTreasuryBonusReason_ === "function" && isTreasuryBonusReason_(memo)) return;
+    const dtStr = (r[0] instanceof Date) ? Utilities.formatDate(r[0], "Asia/Seoul", "yyyy-MM-dd") : String(r[0] || "").trim();
+    const mkt = String(r[1] || "").trim().toUpperCase();
+    const corpCls = mkt === "KOSPI" ? "Y" : (mkt === "KOSDAQ" ? "K" : (mkt === "KONEX" ? "N" : "E"));
+    records.push({ rcept_dt: dtStr, corp_cls: corpCls, corp_name: corpName, stock_code: formatStockCode_(r[3]), repror: String(r[4] || "-").trim(), isu_exctv_ofcps: String(r[5] || "-").trim(), isu_exctv_rgist_at: String(r[6] || "-").trim(), report_type: String(r[7] || "D002").trim(), report_nm: "임원ㆍ주요주주특정증권등소유상황보고서", sp_stock_lmp_irds_cnt: Number(String(r[8] || 0).replace(/,/g, "")) || 0, sp_stock_lmp_cnt: Number(String(r[9] || 0).replace(/,/g, "")) || 0, sp_stock_lmp_rate: Number(String(r[10] || 0).replace(/,/g, "")) || 0, sp_stock_lmp_irds_rate: Number(String(r[11] || 0).replace(/,/g, "")) || 0, unit_price: Number(String(r[12] || 0).replace(/,/g, "")) || 0, trade_amount: Number(String(r[13] || 0).replace(/,/g, "")) || 0, rcept_no: String(r[15] || "").trim(), note: memo });
+  });
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, count: records.length, records: records, majorRelated: majorSet })).setMimeType(ContentService.MimeType.JSON);
+}`;
+      }
+
+      function generatePythonScript() {
+        const typesList = JSON.stringify(state.reportTypes.length ? state.reportTypes : ['D002', 'D005']);
+        const marketVal = state.market === 'ALL' ? '' : state.market;
+        return `#!/usr/bin/env python3
+"""
+OpenDART 내부자거래 매일 자동 수집기 (Windows / macOS 공용)
+- 환경변수 DART_API_KEY 자동 사용
+"""
+import datetime, io, json, os, re, sys, urllib.parse, urllib.request, zipfile
+
+API_KEY = (os.environ.get("DART_API_KEY") or os.environ.get("OPENDART_API_KEY") or "").strip()
+REPORT_TYPES = ${typesList}
+CORP_CLS = "${marketVal}"
+`;
+      }
+
       function renderOsGuide() {
         const isMac = state.guideOs === 'mac';
         el.osGuideWindows.classList.toggle('hidden', isMac);
@@ -1398,17 +948,22 @@ if __name__ == "__main__":
       }
 
       function renderModeAndKeyUI() {
-        if (state.mode === 'imported') {
+        if (state.mode === 'sheets') {
           el.modeBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
-          el.modeBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>실제 DART 데이터';
+          el.modeBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>구글 시트 실시간 연동';
+          el.demoNoticeStrip.classList.add('hidden');
+        } else if (state.mode === 'imported') {
+          el.modeBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200';
+          el.modeBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>파일 데이터 로드됨';
           el.demoNoticeStrip.classList.add('hidden');
         } else {
           el.modeBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200';
           el.modeBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>데모 모드 (가상 예시)';
           el.demoNoticeStrip.classList.remove('hidden');
         }
+        el.refreshSheetsBtn.classList.toggle('hidden', !state.sheetsUrl);
         el.sheetsStatusDot.className = state.sheetsUrl ? 'w-2 h-2 rounded-full bg-emerald-500' : 'w-2 h-2 rounded-full bg-slate-300';
-        el.sheetsBtnLabel.textContent = state.sheetsUrl ? (state.sheetsAutoSync ? '구글 시트 자동연동' : '구글 시트 연결됨') : '구글 시트 연동';
+        el.sheetsBtnLabel.textContent = state.sheetsUrl ? '구글 시트 양방향연동' : '구글 시트 연동';
         el.watchlistCount.textContent = String(state.watchlist.length);
         el.watchlistToggleBtn.className = state.watchlistOnly
           ? 'inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-50 text-amber-800 transition'
@@ -1482,7 +1037,7 @@ if __name__ == "__main__":
             <td class="py-3 px-3 text-center"><button type="button" data-watch="${escapeHtml(r.stock_code || r.corp_name)}" class="watch-row-btn p-1"><span class="${isWatchlisted(r) ? 'text-amber-400' : 'text-slate-300'}">★</span></button></td>
             <td class="py-3 px-3 text-xs text-slate-600 tabular-nums">${escapeHtml(r.rcept_dt)}</td>
             <td class="py-3 px-3"><div class="flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${m.cls}">${m.label}</span><span class="font-semibold text-slate-900">${escapeHtml(r.corp_name)}</span></div><div class="text-[11px] text-slate-400 tabular-nums">${escapeHtml(r.stock_code || r.corp_code)}</div></td>
-            <td class="py-3 px-3"><div class="flex items-center gap-1.5"><span class="font-medium text-slate-800">${escapeHtml(r.repror)}</span>${bigBuy ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-600 text-white">비대표 5천만+</span>' : ''}</div><div class="text-[11px] text-slate-500">${escapeHtml(r.isu_exctv_ofcps)} · ${escapeHtml(r.isu_exctv_rgist_at)}</div></td>
+            <td class="py-3 px-3"><div class="flex items-center gap-1.5"><span class="font-medium text-slate-800">${escapeHtml(r.repror)}</span>${bigBuy ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-600 text-white">비대주주 5천만+</span>' : ''}</div><div class="text-[11px] text-slate-500">${escapeHtml(r.isu_exctv_ofcps)} · ${escapeHtml(r.isu_exctv_rgist_at)}</div></td>
             <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-md text-xs font-medium ${rt.badge}">${rt.short}</span></td>
             <td class="py-3 px-3 text-right font-bold tabular-nums ${delta > 0 ? 'text-emerald-600' : (delta < 0 ? 'text-rose-600' : 'text-slate-500')}">${formatSignedNumber(delta)}</td>
             <td class="py-3 px-3 text-right text-xs font-semibold tabular-nums ${bigBuy ? 'text-emerald-700' : 'text-slate-700'}">${formatKrwCompact(amt)}</td>
@@ -1576,6 +1131,7 @@ if __name__ == "__main__":
         document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; renderTabs(); if (state.activeTab === 'dashboard') renderCharts(getFilteredRecords()); }));
         document.querySelectorAll('.os-toggle-btn').forEach(btn => btn.addEventListener('click', () => { state.guideOs = btn.dataset.os; renderOsGuide(); }));
         el.demoGoGuideBtn.addEventListener('click', () => { state.activeTab = 'automation'; renderTabs(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        el.refreshSheetsBtn.addEventListener('click', () => loadFromGoogleSheets(false));
         el.loadDemoBtn.addEventListener('click', () => { state.records = DEMO_RECORDS.slice(); state.mode = 'demo'; state.startDate = defaultStartDate; state.endDate = defaultEndDate; el.startDateInput.value = state.startDate; el.endDateInput.value = state.endDate; renderAll(); showToast('예시 데모 데이터를 불러왔습니다.', 'info'); });
         el.fileImportInput.addEventListener('change', e => {
           const file = e.target.files && e.target.files[0]; if (!file) return;
@@ -1598,7 +1154,7 @@ if __name__ == "__main__":
         el.endDateInput.addEventListener('change', () => { state.endDate = el.endDateInput.value; renderAll(); });
         el.prevDayBtn.addEventListener('click', () => { state.startDate = shiftDate(state.startDate, -1); state.endDate = shiftDate(state.endDate, -1); el.startDateInput.value = state.startDate; el.endDateInput.value = state.endDate; renderAll(); });
         el.nextDayBtn.addEventListener('click', () => { state.startDate = shiftDate(state.startDate, 1); state.endDate = shiftDate(state.endDate, 1); el.startDateInput.value = state.startDate; el.endDateInput.value = state.endDate; renderAll(); });
-        document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => { const days = { '1d':0, '3d':2, '7d':6, '30d':29 }[btn.dataset.preset] || 0; const anchor = state.mode === 'demo' ? defaultEndDate : todayStr; state.endDate = anchor; state.startDate = shiftDate(anchor, -days); el.startDateInput.value = state.startDate; el.endDateInput.value = state.endDate; renderAll(); }));
+        document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => { const days = { '1d':0, '3d':2, '7d':6, '30d':29 }[btn.dataset.preset] || 0; const anchor = state.mode === 'demo' ? defaultEndDate : (state.endDate || todayStr); state.endDate = anchor; state.startDate = shiftDate(anchor, -days); el.startDateInput.value = state.startDate; el.endDateInput.value = state.endDate; renderAll(); }));
         document.querySelectorAll('.report-type-cb').forEach(cb => cb.addEventListener('change', () => { state.reportTypes = Array.from(document.querySelectorAll('.report-type-cb:checked')).map(c => c.value); renderAll(); }));
         el.marketFilter.addEventListener('change', () => { state.market = el.marketFilter.value; renderAll(); });
         el.directionFilter.addEventListener('change', () => { state.direction = el.directionFilter.value; renderAll(); });
@@ -1622,15 +1178,30 @@ if __name__ == "__main__":
         el.exportCsvBtn.addEventListener('click', () => { const rows = getFilteredRecords(); const h = ['rcept_dt','corp_name','stock_code','repror','isu_exctv_ofcps','sp_stock_lmp_irds_cnt','unit_price','trade_amount','rcept_no']; downloadBlob('\uFEFF' + [h.join(','), ...rows.map(r => h.map(k => `"${String(r[k]??'')}"`).join(','))].join('\n'), `opendart_insider_${state.startDate}_${state.endDate}.csv`, 'text/csv;charset=utf-8;'); });
         el.exportJsonBtn.addEventListener('click', () => downloadBlob(JSON.stringify(getFilteredRecords(), null, 2), `opendart_insider_${state.startDate}_${state.endDate}.json`, 'application/json;charset=utf-8;'));
         el.copyDigestBtn.addEventListener('click', () => copyText(el.digestMarkdownArea.value, '일일 요약 리포트를 복사했습니다.'));
-        el.copyServerScriptBtn.addEventListener('click', () => copyText(el.serverAppsScriptBlock.textContent, '구글 서버 자동 실행용 Apps Script 코드를 복사했습니다.'));
-        el.copyPythonBtn.addEventListener('click', () => copyText(el.pythonCodeBlock.textContent, 'Python 자동 수집 스크립트를 복사했습니다.'));
+        el.copyServerScriptBtn.addEventListener('click', () => copyText(el.serverAppsScriptBlock.textContent, '구글 서버 코드를 복사했습니다.'));
+        el.copyPythonBtn.addEventListener('click', () => copyText(el.pythonCodeBlock.textContent, 'Python 코드를 복사했습니다.'));
         el.downloadPythonBtn.addEventListener('click', () => { downloadBlob(el.pythonCodeBlock.textContent, 'daily_opendart_insider.py', 'text/x-python;charset=utf-8;'); showToast('daily_opendart_insider.py를 다운로드했습니다.', 'success'); });
         el.openSheetsModalBtn.addEventListener('click', () => { el.sheetsUrlInput.value = state.sheetsUrl; el.sheetsAutoSyncCb.checked = state.sheetsAutoSync; el.appsScriptCodeBlock.textContent = generateAppsScriptCode(); el.sheetsModal.classList.remove('hidden'); el.sheetsModal.classList.add('flex'); });
         el.closeSheetsModalBtn.addEventListener('click', () => { el.sheetsModal.classList.add('hidden'); el.sheetsModal.classList.remove('flex'); });
         el.copyAppsScriptBtn.addEventListener('click', () => copyText(el.appsScriptCodeBlock.textContent, 'Google Apps Script 코드를 복사했습니다.'));
-        el.saveSheetsConfigBtn.addEventListener('click', () => { state.sheetsUrl = el.sheetsUrlInput.value.trim(); state.sheetsAutoSync = el.sheetsAutoSyncCb.checked; storage.set('opendart_sheets_url', state.sheetsUrl); storage.set('opendart_sheets_autosync', state.sheetsAutoSync); renderModeAndKeyUI(); showToast('구글 시트 설정을 저장했습니다.', 'success'); el.sheetsModal.classList.add('hidden'); el.sheetsModal.classList.remove('flex'); });
-        el.clearSheetsUrlBtn.addEventListener('click', () => { state.sheetsUrl = ''; el.sheetsUrlInput.value = ''; storage.remove('opendart_sheets_url'); renderModeAndKeyUI(); showToast('구글 시트 연동을 해제했습니다.', 'info'); });
+        el.pullNowSheetsBtn.addEventListener('click', () => {
+          const url = el.sheetsUrlInput.value.trim();
+          if (url) { state.sheetsUrl = url; storage.set('opendart_sheets_url', url); }
+          el.sheetsModal.classList.add('hidden'); el.sheetsModal.classList.remove('flex');
+          loadFromGoogleSheets(false);
+        });
         el.syncNowSheetsBtn.addEventListener('click', () => syncRecordsToGoogleSheets(getFilteredRecords(), false));
+        el.saveSheetsConfigBtn.addEventListener('click', () => {
+          state.sheetsUrl = el.sheetsUrlInput.value.trim();
+          state.sheetsAutoSync = el.sheetsAutoSyncCb.checked;
+          storage.set('opendart_sheets_url', state.sheetsUrl);
+          storage.set('opendart_sheets_autosync', state.sheetsAutoSync);
+          renderModeAndKeyUI();
+          el.sheetsModal.classList.add('hidden'); el.sheetsModal.classList.remove('flex');
+          if (state.sheetsUrl) loadFromGoogleSheets(false);
+          else showToast('구글 시트 연동을 해제했습니다.', 'info');
+        });
+        el.clearSheetsUrlBtn.addEventListener('click', () => { state.sheetsUrl = ''; el.sheetsUrlInput.value = ''; storage.remove('opendart_sheets_url'); renderModeAndKeyUI(); showToast('구글 시트 연동을 해제했습니다.', 'info'); });
         el.closeModalBtn.addEventListener('click', () => { el.detailModal.classList.add('hidden'); el.detailModal.classList.remove('flex'); });
         el.saveMemoBtn.addEventListener('click', () => {
           if (!state.selectedRecordId) return;
@@ -1648,6 +1219,11 @@ if __name__ == "__main__":
       bindEvents();
       renderAll();
       if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+
+      // 페이지 로드 시 구글 시트 URL이 저장되어 있으면 자동으로 실제 데이터 불러오기
+      if (state.sheetsUrl && state.sheetsAutoSync) {
+        loadFromGoogleSheets(true);
+      }
     })();
   </script>
 </body>
